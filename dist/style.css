@@ -156,17 +156,44 @@ html[lang=en] .story h2 { font-size:clamp(34px,4.35vw,54px); }
 }
 
 /* Adbhuthaha opening screen */
+@font-face {
+  font-family:TeluguTitle;
+  src:url(assets/title-telugu.ttf) format("truetype");
+  font-weight:800;
+  font-display:swap;
+}
 .brand-intro {
   position:fixed; inset:0; z-index:100; display:grid; place-items:center;
   background:radial-gradient(ellipse at center,#265541,#102f25 75%);
   pointer-events:none; transition:opacity .32s ease;
   animation:intro-fallback 3s forwards;
 }
-.brand-intro img {
-  width:min(62vw,46svh,278px); height:auto;
+.lotus-mark {
+  display:grid; justify-items:center; gap:.05em;
+  color:#efc680; font:800 min(13vw,9svh,60px)/1.5 TeluguTitle,Telugu,serif;
+}
+.lotus-mark span {
+  font-size:1.12em;
+  margin-top:-.12em;
+  padding:0 .12em .15em;
+  filter:drop-shadow(0 2px 0 #82501e) drop-shadow(0 5px 6px #061c16a6);
+}
+@supports (background-clip:text) {
+  .lotus-mark span {
+    background:linear-gradient(110deg,transparent 42%,#fff8cc 50%,transparent 58%) 100% 0/300% 100%,
+      linear-gradient(#fff4b9 16%,#ffdb78 34%,#e7a73a 53%,#ffdf8b 74%);
+    background-clip:text;
+    color:transparent;
+  }
+  .brand-intro.ready .lotus-mark span { animation:title-glint .9s .42s ease-in-out both; }
+  @keyframes title-glint { to { background-position:0 0; } }
+}
+@media(forced-colors:active) { .lotus-mark span { color:CanvasText; } }
+.lotus-mark img {
+  width:3.65em; height:auto;
   filter:drop-shadow(0 14px 28px #071f164d);
 }
-.brand-intro.ready img { animation:logo-arrive .75s ease-out both; }
+.brand-intro.ready .lotus-mark { animation:logo-arrive .75s ease-out both; }
 .brand-intro.leaving { opacity:0; }
 @keyframes logo-arrive {
   from { opacity:0; transform:translateY(9px) scale(.92); }
@@ -175,3 +202,4 @@ html[lang=en] .story h2 { font-size:clamp(34px,4.35vw,54px); }
 @keyframes intro-fallback { to { visibility:hidden; } }
 @media(max-width:360px) { .seal { width:32px; } }
 @media(prefers-reduced-motion:reduce), print { .brand-intro { display:none; } }
+.brand-name { display:block; font:800 1.06em/1.25 TeluguTitle,Telugu,serif; }
