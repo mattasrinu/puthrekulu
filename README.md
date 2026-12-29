@@ -7,7 +7,7 @@ Before the event:
 - The visitor's browser may block autoplay with sound; the default is muted, with native controls and a sound button.
 - Publish for public access (no login), test from a separate phone and mobile data, then use qr.html to generate a scannable print poster and PNG for the final HTTPS URL.
 
-Story and process references: PARI, https://ruralindiaonline.org/article/atreyapurams-delicate-rice-paper-sweet and ICAR rice research newsletter, https://icar-iirr.org/DRR%20Newsletter%20April%202009.pdf#page=6. Exact origin date remains unconfirmed.
+
 
 # puthrekulu
 
