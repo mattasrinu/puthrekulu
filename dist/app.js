@@ -2,7 +2,7 @@ const english={}; document.querySelectorAll('[data-t]').forEach(el=>english[el.d
 let lang='en';try{const stored=localStorage.getItem('heritage-lang');if(translations[stored])lang=stored}catch{}
 const video=document.querySelector('video'),sound=document.getElementById('sound'),play=document.getElementById('play');
 function updateSound(){sound.setAttribute('aria-pressed',String(!video.muted));sound.replaceChildren(document.createTextNode((video.muted?'🔇 ':'🔊 ')+translations[lang][video.muted?'unmute':'mute']));}
-const whatsappNumber = '919014932243';
+const whatsappNumber = '917382752077';
 const contact = document.getElementById('contact');
 function updateContact() {
   if (!whatsappNumber) return;
