@@ -28,7 +28,7 @@ jobs:
         run: |
           test "$(stat -c %s dist/assets/heritage.mp4)" -gt 1024
           mkdir public
-          rsync -a --exclude=/assets/1.mp4 --exclude=/assets/heritage1.mp4 dist/ public/
+          rsync -a --include=/assets/heritage.mp4 --exclude=/assets/*.mp4 dist/ public/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
